@@ -18,6 +18,12 @@ namespace CustomizeAnimals.Controls
 
 			if (setting.HasMeatDef())
 			{
+				if (StatDefOf.MeatAmount.postProcessCurve == null)
+				{
+					Log.Warning($"Creating MeatAmount control failed due to missing {nameof(StatDefOf.MeatAmount)}.{nameof(StatDefOf.MeatAmount.postProcessCurve)}");
+					return 0f;
+				}	
+
 				var bodySize = animalSettings?.Animal?.race?.baseBodySize ?? 1f;
 				float convert(float val) => Mathf.Round(StatDefOf.MeatAmount.postProcessCurve.Evaluate(val * bodySize));
 

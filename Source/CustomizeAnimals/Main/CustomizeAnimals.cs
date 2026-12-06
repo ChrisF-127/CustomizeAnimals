@@ -513,8 +513,8 @@ namespace CustomizeAnimals
 							//	totalHeight += control.CreateSettingGlobal(totalHeight, viewWidth);
 
 							// Apply global settings
-							foreach (var animalSetting in Animals)
-								animalSetting.ApplySettings();
+							foreach (var animalSettings in Animals)
+								animalSettings.ApplySettings();
 						}
 
 						// Remember settings view height for potential scrolling
@@ -581,7 +581,16 @@ namespace CustomizeAnimals
 
 			// Draw controls
 			foreach (var control in GeneralControlsList)
-				totalHeight += control.CreateSetting(totalHeight, viewWidth, SelectedAnimalSettings);
+			{
+				try
+				{
+					totalHeight += control.CreateSetting(totalHeight, viewWidth, SelectedAnimalSettings);
+				}
+				catch (Exception exc)
+				{
+					Log.Error($"{nameof(CreateSubMenuGeneral)}: exception in control '{control.GetType()}' for '{SelectedAnimalSettings?.Animal?.defName}'\n{exc.GetType()}: {exc.Message}\n{exc.StackTrace}");
+				}
+			}
 		}
 		private void CreateSubMenuReproduction(ref float totalHeight, float viewWidth)
 		{
@@ -592,7 +601,16 @@ namespace CustomizeAnimals
 
 			// Draw controls
 			foreach (var control in ReproductionControlsList)
-				totalHeight += control.CreateSetting(totalHeight, viewWidth, SelectedAnimalSettings);
+			{
+				try
+				{
+					totalHeight += control.CreateSetting(totalHeight, viewWidth, SelectedAnimalSettings);
+				}
+				catch (Exception exc)
+				{
+					Log.Error($"{nameof(CreateSubMenuReproduction)}: exception in control '{control.GetType()}' for '{SelectedAnimalSettings?.Animal?.defName}'\n{exc.GetType()}: {exc.Message}\n{exc.StackTrace}");
+				}
+			}
 		}
 		private void CreateSubMenuProductivity(ref float totalHeight, float viewWidth)
 		{
@@ -613,7 +631,16 @@ namespace CustomizeAnimals
 
 			// Draw controls
 			foreach (var control in ProductivityControlsList)
-				totalHeight += control.CreateSetting(totalHeight, viewWidth, SelectedAnimalSettings);
+			{
+				try
+				{
+					totalHeight += control.CreateSetting(totalHeight, viewWidth, SelectedAnimalSettings);
+				}
+				catch (Exception exc)
+				{
+					Log.Error($"{nameof(CreateSubMenuProductivity)}: exception in control '{control.GetType()}' for '{SelectedAnimalSettings?.Animal?.defName}'\n{exc.GetType()}: {exc.Message}\n{exc.StackTrace}");
+				}
+			}
 		}
 
 		/// <summary>
